@@ -1,0 +1,48 @@
+
+name: CSharp CI Pipeline
+
+# Trigger the pipeline when code is pushed
+# or when a Pull Request targets main.
+
+on:
+  push:
+    branches:
+      - main
+
+  pull_request:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-test:
+
+    name: Build and Test
+
+    runs-on: ubuntu-latest
+
+    steps:
+
+      # Step 1: Download source code
+      - name: Checkout Source Code
+        uses: actions/checkout@v6
+
+      # Step 2: Install .NET SDK
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: '8.0.x'
+
+      # Step 3: Restore NuGet packages
+      - name: Restore Dependencies
+        run: dotnet restore CiLearning.sln
+
+      # Step 4: Build solution
+      - name: Build Solution
+        run: dotnet build CiLearning.sln --configuration Release --no-restore
+
+      # Step 5: Execute Unit Tests
+      - name: Run Unit Tests
+        run: dotnet test CiLearning.sln --configuration Release --no-build --verbosity normal
