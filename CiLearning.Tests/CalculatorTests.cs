@@ -22,7 +22,7 @@ public class CalculatorTests
         var result = _calculator.Add(a, b);
 
         // Assert
-        Assert.Equal(30, result);
+        Assert.Equal(35, result);
     }
 
     [Fact]
