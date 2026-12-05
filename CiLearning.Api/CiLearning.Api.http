@@ -1,0 +1,6 @@
+@CiLearning.Api_HostAddress = http://localhost:5100
+
+GET {{CiLearning.Api_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
