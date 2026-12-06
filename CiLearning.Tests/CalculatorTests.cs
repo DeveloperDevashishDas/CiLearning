@@ -24,7 +24,21 @@ public class CalculatorTests
         // Assert
         Assert.Equal(30, result);
     }
+    [Fact]
+    public void Add_ThreeNumbers_ReturnsCorrectResult()
+    {
+        // Arrange
+        int a = 10;
+        int b = 20;
+        int c = 20;
 
+        // Act
+        var result = _calculator.Add(a, b, c);
+
+        // Assert
+        Assert.Equal(50, result);
+    }
+    
     [Fact]
     public void Multiply_TwoNumbers_ReturnsCorrectResult()
     {
