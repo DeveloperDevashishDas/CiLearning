@@ -25,6 +25,21 @@ public class CalculatorTests
         Assert.Equal(30, result);
     }
 
+     [Fact]
+    public void Sub_TwoNumbers_ReturnsCorrectResult()
+    {
+        // Arrange
+        int a = 20;
+        int b = 10;
+
+        // Act
+        var result = _calculator.Add(a, b);
+
+        // Assert
+        Assert.Equal(10, result);
+    }
+
+
     [Fact]
     public void Multiply_TwoNumbers_ReturnsCorrectResult()
     {
